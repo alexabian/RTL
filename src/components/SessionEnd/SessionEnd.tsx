@@ -1,4 +1,5 @@
 import type { ProfileId } from '../../types'
+import HomeButton from '../HomeButton/HomeButton'
 import styles from './SessionEnd.module.css'
 
 interface Props {
@@ -22,6 +23,7 @@ export default function SessionEnd({ passed, total, onBack, onProgress }: Props)
 
   return (
     <div className={styles.root}>
+      <HomeButton onClick={onBack} />
       <div className={styles.star}>
         <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
           <polygon

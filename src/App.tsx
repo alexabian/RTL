@@ -44,6 +44,7 @@ export default function App() {
           profileId={screen.profileId}
           onSessionEnd={(passed, total) => goToSessionEnd(screen.profileId, passed, total)}
           onNoCards={() => goToSessionEnd(screen.profileId, 0, 0)}
+          onHome={goToProfiles}
         />
       )
     case 'session-end':

@@ -4,15 +4,17 @@ import { LETTER_MAP } from '../../data/letters'
 import { loadProfile, saveProfile, getDueCards, getCardState, updateCard } from '../../utils/storage'
 import { applyReview } from '../../utils/srs'
 import DrawingCanvas from '../DrawingCanvas/DrawingCanvas'
+import HomeButton from '../HomeButton/HomeButton'
 import styles from './StudySession.module.css'
 
 interface Props {
   profileId: ProfileId
   onSessionEnd: (passed: number, total: number) => void
   onNoCards: () => void
+  onHome: () => void
 }
 
-export default function StudySession({ profileId, onSessionEnd, onNoCards }: Props) {
+export default function StudySession({ profileId, onSessionEnd, onNoCards, onHome }: Props) {
   const storeRef = useRef(loadProfile(profileId))
   const store = storeRef.current
   const sessionSize = store.settings.sessionSize
@@ -32,6 +34,7 @@ export default function StudySession({ profileId, onSessionEnd, onNoCards }: Pro
   if (cardIds.length === 0) {
     return (
       <div className={styles.celebration}>
+        <HomeButton onClick={onHome} />
         <StarSvg />
         <p className={styles.celebrationText}>¡Todo al día!</p>
         <p className={styles.celebrationSub}>No hay letras pendientes hoy.</p>
@@ -80,6 +83,7 @@ export default function StudySession({ profileId, onSessionEnd, onNoCards }: Pro
 
   return (
     <div className={styles.root}>
+      <HomeButton onClick={onHome} />
       <p className={styles.letterName}>{card.name}</p>
 
       <div className={styles.canvasArea}>
