@@ -1,0 +1,187 @@
+.root {
+  min-height: 100vh;
+  padding: 32px 24px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.appName {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #5b8fa8;
+  letter-spacing: 0.12em;
+}
+
+.backBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f5f0e8;
+  border: 2px solid #d4c9b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.backBtn:active {
+  background: #e8e0d4;
+}
+
+.profileTitle {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #3a3228;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.sectionLabel {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #8a7d6e;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.1rem;
+  cursor: pointer;
+  position: relative;
+  border: 2px solid transparent;
+  transition: transform 0.1s;
+}
+
+.cell:active {
+  transform: scale(0.92);
+}
+
+.notStarted {
+  background: #faf7f2;
+  border-color: #d4c9b8;
+  color: #8a7d6e;
+}
+
+.learning {
+  background: #dceaf2;
+  border-color: #5b8fa8;
+  color: #3a6278;
+}
+
+.mastered {
+  background: #5b8fa8;
+  border-color: #5b8fa8;
+  color: white;
+}
+
+.overdue {
+  background: #f5dada;
+  border-color: #b85c5c;
+  color: #b85c5c;
+}
+
+.popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 1.5px solid #d4c9b8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  width: 180px;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  color: #3a3228;
+  white-space: nowrap;
+}
+
+.popover p {
+  margin: 2px 0;
+  color: #8a7d6e;
+}
+
+.popover strong {
+  color: #3a3228;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.actionBtn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.875rem;
+  color: #8a7d6e;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 0;
+}
+
+.actionBtn:hover {
+  color: #5b8fa8;
+}
+
+.dangerBtn {
+  color: #b85c5c;
+}
+
+.dangerBtn:hover {
+  color: #8a2222;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  color: #8a7d6e;
+}
+
+.legendDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}

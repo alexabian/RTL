@@ -1,0 +1,164 @@
+.root {
+  min-height: 100vh;
+  padding: 32px 24px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.appName {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #5b8fa8;
+  letter-spacing: 0.12em;
+}
+
+.title {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #3a3228;
+}
+
+.backBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f5f0e8;
+  border: 2px solid #d4c9b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.backBtn:active {
+  background: #e8e0d4;
+}
+
+.section {
+  margin-bottom: 36px;
+}
+
+.sectionTitle {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #3a3228;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #d4c9b8;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  gap: 16px;
+}
+
+.label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  color: #3a3228;
+}
+
+.numberInput {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #3a3228;
+  width: 70px;
+  padding: 8px 12px;
+  border: 2px solid #d4c9b8;
+  border-radius: 8px;
+  background: #faf7f2;
+  text-align: center;
+  appearance: textfield;
+}
+
+.numberInput:focus {
+  outline: none;
+  border-color: #5b8fa8;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.actionBtn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.875rem;
+  color: #8a7d6e;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 0;
+}
+
+.actionBtn:hover {
+  color: #5b8fa8;
+}
+
+.importLabel {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.875rem;
+  color: #8a7d6e;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 0;
+  display: inline-block;
+}
+
+.importLabel:hover {
+  color: #5b8fa8;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.dangerBtn {
+  color: #b85c5c;
+}
+
+.dangerBtn:hover {
+  color: #8a2222;
+}
+
+.saveBtn {
+  padding: 0 24px;
+  height: 48px;
+  border-radius: 12px;
+  background: #5b8fa8;
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.1s;
+}
+
+.saveBtn:active {
+  background: #3a7090;
+}
+
+.saved {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  color: #6a9e6a;
+  margin-left: 8px;
+}

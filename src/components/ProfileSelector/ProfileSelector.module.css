@@ -1,0 +1,98 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  gap: 48px;
+}
+
+.logotype {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 3.5rem;
+  letter-spacing: 0.2em;
+  color: #5b8fa8;
+  line-height: 1;
+  user-select: none;
+}
+
+.avatars {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.avatarBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 8px;
+  border-radius: 16px;
+  transition: transform 0.12s ease;
+}
+
+.avatarBtn:active {
+  transform: scale(0.95);
+}
+
+.circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transition: box-shadow 0.12s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emoji {
+  font-size: 3.5rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.avatarBtn:active .circle {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.name {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #3a3228;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.link {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.875rem;
+  color: #8a7d6e;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 12px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.link:hover {
+  color: #5b8fa8;
+}

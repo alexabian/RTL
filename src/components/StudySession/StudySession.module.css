@@ -1,0 +1,124 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 32px;
+  gap: 20px;
+}
+
+.letterName {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: #8a7d6e;
+  letter-spacing: 0.05em;
+  text-align: center;
+  min-height: 2rem;
+}
+
+.canvasArea {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.revealBtn {
+  width: 100%;
+  max-width: 480px;
+  height: 72px;
+  border-radius: 16px;
+  background: #5b8fa8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 3px 10px rgba(91,143,168,0.3);
+  transition: background 0.1s, transform 0.1s;
+  animation: slideUp 0.2s ease;
+}
+
+.revealBtn:active {
+  background: #3a7090;
+  transform: scale(0.98);
+}
+
+.assessRow {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 480px;
+  animation: slideUp 0.2s ease;
+}
+
+.assessBtn {
+  flex: 1;
+  height: 96px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  transition: transform 0.1s;
+}
+
+.assessBtn:active {
+  transform: scale(0.95);
+}
+
+.smileBtn {
+  background: #6a9e6a;
+}
+
+.sadBtn {
+  background: #b85c5c;
+}
+
+.celebration {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 40px 24px;
+}
+
+.celebrationText {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #3a3228;
+  text-align: center;
+}
+
+.celebrationSub {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  color: #8a7d6e;
+  text-align: center;
+}
+
+.backBtn {
+  margin-top: 16px;
+  padding: 0 32px;
+  height: 64px;
+  border-radius: 16px;
+  background: #5b8fa8;
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 3px 10px rgba(91,143,168,0.3);
+}
+
+.backBtn:active {
+  background: #3a7090;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px) }
+  to { opacity: 1; transform: translateY(0) }
+}

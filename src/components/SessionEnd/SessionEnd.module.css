@@ -1,0 +1,74 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  gap: 32px;
+}
+
+.star {
+  animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.dots {
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.dotPassed {
+  background: #6a9e6a;
+}
+
+.dotRetry {
+  background: transparent;
+  border: 2.5px solid #b85c5c;
+}
+
+.backBtn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #5b8fa8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(91,143,168,0.3);
+  transition: background 0.1s, transform 0.1s;
+}
+
+.backBtn:active {
+  background: #3a7090;
+  transform: scale(0.95);
+}
+
+.stats {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  color: #8a7d6e;
+  text-align: center;
+}
+
+.progressLink {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.875rem;
+  color: #8a7d6e;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px;
+}

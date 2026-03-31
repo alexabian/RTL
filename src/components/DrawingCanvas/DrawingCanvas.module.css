@@ -1,0 +1,107 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  touch-action: none;
+  cursor: crosshair;
+  background-color: #faf7f2;
+  /* Notebook lines + margin */
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 39px,
+      #c8d8e8 39px,
+      #c8d8e8 40px
+    ),
+    linear-gradient(
+      to right,
+      transparent 79px,
+      #e8b4a0 79px,
+      #e8b4a0 80px,
+      transparent 80px
+    );
+  border: 2px solid #d4c9b8;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.clearBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #5b8fa8;
+  color: white;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: background 0.1s;
+}
+
+.clearBtn:active {
+  background: #3a7090;
+}
+
+.replayBtn {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #5b8fa8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: background 0.1s;
+}
+
+.replayBtn:active {
+  background: #3a7090;
+}
+
+.referenceOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 4px;
+  animation: fadeIn 0.3s ease;
+}
+
+.referenceLetter {
+  font-family: 'Patrick Hand', cursive;
+  color: #c87941;
+  opacity: 0.4;
+  line-height: 1;
+  font-size: min(70vw, 320px);
+  user-select: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}

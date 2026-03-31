@@ -1,0 +1,48 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #f5f0e8;
+  color: #3a3228;
+  /* Notebook grid: horizontal lines every 40px + left margin line */
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 39px,
+      #c8d8e8 39px,
+      #c8d8e8 40px
+    ),
+    linear-gradient(
+      to right,
+      transparent 79px,
+      #e8b4a0 79px,
+      #e8b4a0 80px,
+      transparent 80px
+    );
+  background-attachment: local;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  border: none;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid #5b8fa8;
+  outline-offset: 2px;
+}
