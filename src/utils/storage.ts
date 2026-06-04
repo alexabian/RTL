@@ -7,11 +7,56 @@ const STORAGE_KEY: Record<ProfileId, string> = {
   nerea: 'rtk-alpha-nerea',
 }
 
+const DEFAULT_SESSION_SIZE = 10
+const MIN_SESSION_SIZE = 3
+const MAX_SESSION_SIZE = 20
+
 function defaultStore(): ProfileStore {
   return {
     version: 1,
-    settings: { sessionSize: 10 },
+    settings: { sessionSize: DEFAULT_SESSION_SIZE },
     cards: {},
+  }
+}
+
+function clampSessionSize(value: unknown): number {
+  if (!Number.isFinite(value)) return DEFAULT_SESSION_SIZE
+  return Math.max(MIN_SESSION_SIZE, Math.min(MAX_SESSION_SIZE, Math.round(value as number)))
+}
+
+function isValidCardState(value: unknown): value is CardState {
+  if (!value || typeof value !== 'object') return false
+
+  const card = value as Partial<CardState>
+  return (
+    typeof card.cardId === 'string' &&
+    Number.isFinite(card.easeFactor) &&
+    Number.isFinite(card.interval) &&
+    Number.isFinite(card.repetitions) &&
+    Number.isFinite(card.dueDate) &&
+    (card.lastReviewed === null || Number.isFinite(card.lastReviewed))
+  )
+}
+
+function normalizeProfileStore(value: unknown): ProfileStore {
+  const fallback = defaultStore()
+
+  if (!value || typeof value !== 'object') {
+    return fallback
+  }
+
+  const parsed = value as Partial<ProfileStore>
+  const rawCards = parsed.cards && typeof parsed.cards === 'object' ? parsed.cards : {}
+  const cards = Object.fromEntries(
+    Object.entries(rawCards).filter(([, card]) => isValidCardState(card)),
+  ) as Record<string, CardState>
+
+  return {
+    version: 1,
+    settings: {
+      sessionSize: clampSessionSize(parsed.settings?.sessionSize),
+    },
+    cards,
   }
 }
 
@@ -19,14 +64,14 @@ export function loadProfile(id: ProfileId): ProfileStore {
   try {
     const raw = localStorage.getItem(STORAGE_KEY[id])
     if (!raw) return defaultStore()
-    return JSON.parse(raw) as ProfileStore
+    return normalizeProfileStore(JSON.parse(raw))
   } catch {
     return defaultStore()
   }
 }
 
 export function saveProfile(id: ProfileId, store: ProfileStore): void {
-  localStorage.setItem(STORAGE_KEY[id], JSON.stringify(store))
+  localStorage.setItem(STORAGE_KEY[id], JSON.stringify(normalizeProfileStore(store)))
 }
 
 export function getCardState(store: ProfileStore, cardId: string): CardState {
@@ -62,7 +107,7 @@ export function exportProfile(id: ProfileId): void {
 }
 
 export function importProfile(id: ProfileId, json: string): void {
-  const store = JSON.parse(json) as ProfileStore
+  const store = normalizeProfileStore(JSON.parse(json))
   saveProfile(id, store)
 }
 
